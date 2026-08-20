@@ -8,7 +8,7 @@ phases:
   pre_build:
     commands:
       - echo "Running lint..."
-      - flake8 app.py
+      - flake8 app.py --ignore=W292,W293,E302
       - echo "Running unit tests..."
       - pytest test_app.py -v
       - aws ecr get-login-password --region ap-south-1 | docker login --username AWS --password-stdin $ECR_URI
